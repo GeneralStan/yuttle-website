@@ -34,7 +34,7 @@ export default function AboutPage() {
           </div>
           <div className="flex items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/photos/about-shield.png" alt="Shield with a locked check mark" className="w-full max-w-[420px]" />
+            <img src={art.aboutShieldCutout} alt="Shield with a locked check mark" className="w-full max-w-[420px]" />
           </div>
         </div>
       </section>

@@ -63,7 +63,7 @@ export function PhoneTrip() {
         <div className="flex items-center justify-between px-4 pt-3 text-[11px] font-semibold">
           <span>9:41</span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/decor/phone-status-levels-desktop.svg" alt="" className="h-[11px] w-auto" />
+          <img src={art.phoneStatus} alt="" className="h-[11px] w-auto" />
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={art.timelineStrip} alt="" className="mx-auto mt-2 h-10 w-[80%]" />

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Bento } from "@/components/Bento";
 import { Button } from "@/components/Button";
 import { StepGrid } from "@/components/Blocks";
@@ -16,21 +15,30 @@ const apps = [
     key: "schoolPortal" as const,
     title: "School and operator portal",
     body: "Set up routes, stops, vehicles, staff and students. Watch every bus live, send announcements and review trip history",
+    alt: "Yuttle Portal showing term invoices and which families have paid",
+    device: true,
   },
   {
     key: "driverApp" as const,
     title: "Driver and attendant app",
     body: "Start the trip, follow the provided pickup and drop-off routes. Record who boards and gets off the bus.",
+    alt: "",
+    device: false,
   },
   {
     key: "caregiverApp" as const,
     title: "Caregiver app",
     body: "Live location and arrival time, boarding and arrival alerts, school updates and guardian sharing",
+    alt: "Student details in the caregiver app, with pickup and drop-off",
+    device: true,
   },
   {
     key: "fuelModule" as const,
     title: "Fuel module (add-on)",
     body: "Refuel logs with receipts and odometer readings, approvals, and flags when something looks off",
+    alt: "Odometer photo schedule and fuel gauge setting in the fuel module",
+    device: false,
+    float: true,
   },
 ];
 
@@ -66,12 +74,17 @@ export default function HowPage() {
                 title: app.title,
                 body: app.body,
                 media: (
-                  <Image
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
                     src={appScreenshots[app.key]}
-                    alt=""
-                    fill
-                    className="object-contain object-center"
-                    sizes="(max-width: 1024px) 100vw, 560px"
+                    alt={app.alt}
+                    className={
+                      "float" in app && app.float
+                        ? "app-shot app-shot--float"
+                        : app.device
+                          ? "app-shot app-shot--device"
+                          : "app-shot"
+                    }
                   />
                 ),
               }))}

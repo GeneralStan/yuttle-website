@@ -30,7 +30,8 @@ npx serve out
 Upload the contents of `out/` to the host for yuttle.app.
 
 - **Vercel / Netlify:** set the framework to Next.js. The project uses `output: "export"`, so the platform should publish the static export. No server runtime is required.
-- **Any static host (S3, Cloudflare Pages, GitHub Pages, nginx):** publish the `out/` directory as the site root. Routes are files such as `schools.html`.
+- **Any static host (S3, Cloudflare Pages, nginx):** publish the `out/` directory as the site root. Routes are files such as `schools.html`.
+- **GitHub Pages:** pushing `main` runs `.github/workflows/deploy-pages.yml`, which builds with `GITHUB_PAGES=true` and publishes `out/` to [https://generalstan.github.io/yuttle-website/](https://generalstan.github.io/yuttle-website/). That build sets `basePath` and `assetPrefix` to `/yuttle-website`. Local `npm run dev` stays at `/`. Preview the Pages build with `GITHUB_PAGES=true npm run build`.
 
 There is no backend. The demo and contact forms stay in the browser and do not send email.
 
@@ -57,10 +58,10 @@ The four cards in **Each person gets the app they need** read images from `publi
 
 | File | Card |
 |---|---|
-| `school-portal.svg` | School and operator portal |
-| `driver-app.svg` | Driver and attendant app |
-| `caregiver-app.svg` | Caregiver app |
-| `fuel-module.svg` | Fuel module (add-on) |
+| `school-portal.jpg` | School and operator portal |
+| `driver-app.svg` | Driver and attendant app (placeholder) |
+| `caregiver-app.png` | Caregiver app |
+| `fuel-module.png` | Fuel module (add-on) |
 
 Replace a file and keep the filename, or change the paths in `lib/site.ts` (`appScreenshots`). The current files are placeholders.
 

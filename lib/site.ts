@@ -1,3 +1,7 @@
+import { withBasePath } from "./base-path";
+
+const asset = withBasePath;
+
 export const routes = {
   home: "/",
   schools: "/schools",
@@ -59,50 +63,52 @@ export const footer = {
  * or point these paths at new images. One slot per app.
  */
 export const appScreenshots = {
-  schoolPortal: "/app-screenshots/school-portal.svg",
-  driverApp: "/app-screenshots/driver-app.svg",
-  caregiverApp: "/app-screenshots/caregiver-app.svg",
-  fuelModule: "/app-screenshots/fuel-module.svg",
+  schoolPortal: asset("/app-screenshots/school-portal.jpg"),
+  driverApp: asset("/app-screenshots/driver-app.svg"),
+  caregiverApp: asset("/app-screenshots/caregiver-app.png"),
+  fuelModule: asset("/app-screenshots/fuel-module.png"),
 } as const;
 
 export const photos = {
   hero: [
-    { src: "/assets/photos/hero-photo-tile-1.jpg", alt: "A parent smiling at a phone on the sofa at home" },
-    { src: "/assets/photos/hero-photo-tile-2.jpg", alt: "A school bus driver at the wheel, with students seated behind him" },
-    { src: "/assets/photos/hero-photo-tile-3.jpg", alt: "A student stepping off a yellow school bus while classmates look out of the windows" },
-    { src: "/assets/photos/hero-photo-tile-4.jpg", alt: "A grandmother hugging a student in uniform at a gate, with a school bus down the road" },
+    { src: asset("/assets/photos/hero-photo-tile-1.jpg"), alt: "A parent smiling at a phone on the sofa at home" },
+    { src: asset("/assets/photos/hero-photo-tile-2.jpg"), alt: "A school bus driver at the wheel, with students seated behind him" },
+    { src: asset("/assets/photos/hero-photo-tile-3.jpg"), alt: "A student stepping off a yellow school bus while classmates look out of the windows" },
+    { src: asset("/assets/photos/hero-photo-tile-4.jpg"), alt: "A grandmother hugging a student in uniform at a gate, with a school bus down the road" },
   ],
   portraits: {
-    girl1: "/assets/photos/portrait-girl-with-beaded-braids-1.jpg",
-    girl2: "/assets/photos/portrait-girl-with-beaded-braids-2.jpg",
-    girl3: "/assets/photos/portrait-girl-with-beaded-braids-3.jpg",
-    boyGreen: "/assets/photos/portrait-boy-in-green-sweater.jpg",
-    boyBlue: "/assets/photos/portrait-boy-in-blue-school-shirt.jpg",
+    girl1: asset("/assets/photos/portrait-girl-with-beaded-braids-1.jpg"),
+    girl2: asset("/assets/photos/portrait-girl-with-beaded-braids-2.jpg"),
+    girl3: asset("/assets/photos/portrait-girl-with-beaded-braids-3.jpg"),
+    boyGreen: asset("/assets/photos/portrait-boy-in-green-sweater.jpg"),
+    boyBlue: asset("/assets/photos/portrait-boy-in-blue-school-shirt.jpg"),
   },
-  phone: "/assets/photos/phone-screen-yuttle-live-trip.png",
-  security: "/assets/photos/security-privacy-split-image-2.jpg",
-  aboutShield: "/assets/photos/about-split-image-2.jpg",
+  phone: asset("/assets/photos/phone-screen-yuttle-live-trip.png"),
+  security: asset("/assets/photos/security-privacy-split-image-2.jpg"),
+  aboutShield: asset("/assets/photos/about-split-image-2.jpg"),
 } as const;
 
 export const art = {
-  bentoRoutes: "/assets/illustrations/home-bento-art-353x233.svg",
-  bentoCaretakers: "/assets/illustrations/home-bento-art-211x220.svg",
-  timelineDropoff: "/assets/illustrations/home-timeline-step-visual-grey-placeholder-640x320.svg",
-  timelineMorning: "/assets/illustrations/home-timeline-step-visual-640x320.svg",
-  timelineStrip: "/assets/illustrations/timeline-small-illustration-248x48.svg",
-  ctaLeft: "/assets/illustrations/cta-art-left-desktop-165x250.svg",
-  ctaRight: "/assets/illustrations/cta-art-right-desktop-358x250.svg",
-  ctaLeftMobile: "/assets/illustrations/cta-art-left-mobile-69x105.svg",
-  ctaRightMobile: "/assets/illustrations/cta-art-right-mobile-172x120.svg",
-  parentsBoarding: "/assets/illustrations/parents-card-image-placeholder-408x248.svg",
-  parentsGuardians: "/assets/illustrations/parents-card-image-placeholder-376x130.svg",
-  parentsSplit: "/assets/illustrations/parents-split-frame-24-560x440.svg",
-  aboutBus: "/assets/illustrations/about-frame-25-560x480.svg",
-  aboutSchool: "/assets/illustrations/about-frame-23-560x480.svg",
-  logoMark: "/assets/logos-badges/logo-mark-nav.svg",
-  footerLockup: "/assets/logos-badges/footer-logo-lockup-white-desktop-308x50.svg",
-  footerLockupMobile: "/assets/logos-badges/footer-logo-lockup-white-mobile.svg",
-  badges: "/assets/logos-badges/app-store-badges-267x40.svg",
+  bentoRoutes: asset("/assets/illustrations/home-bento-art-353x233.svg"),
+  bentoCaretakers: asset("/assets/illustrations/home-bento-art-211x220.svg"),
+  timelineDropoff: asset("/assets/illustrations/home-timeline-step-visual-grey-placeholder-640x320.svg"),
+  timelineMorning: asset("/assets/illustrations/home-timeline-step-visual-640x320.svg"),
+  timelineStrip: asset("/assets/illustrations/timeline-small-illustration-248x48.svg"),
+  ctaLeft: asset("/assets/illustrations/cta-art-left-desktop-165x250.svg"),
+  ctaRight: asset("/assets/illustrations/cta-art-right-desktop-358x250.svg"),
+  ctaLeftMobile: asset("/assets/illustrations/cta-art-left-mobile-69x105.svg"),
+  ctaRightMobile: asset("/assets/illustrations/cta-art-right-mobile-172x120.svg"),
+  parentsBoarding: asset("/assets/illustrations/parents-card-image-placeholder-408x248.svg"),
+  parentsGuardians: asset("/assets/illustrations/parents-card-image-placeholder-376x130.svg"),
+  parentsSplit: asset("/assets/illustrations/parents-split-frame-24-560x440.svg"),
+  aboutBus: asset("/assets/illustrations/about-frame-25-560x480.svg"),
+  aboutSchool: asset("/assets/illustrations/about-frame-23-560x480.svg"),
+  logoMark: asset("/assets/logos-badges/logo-mark-nav.svg"),
+  footerLockup: asset("/assets/logos-badges/footer-logo-lockup-white-desktop-308x50.svg"),
+  footerLockupMobile: asset("/assets/logos-badges/footer-logo-lockup-white-mobile.svg"),
+  badges: asset("/assets/logos-badges/app-store-badges-267x40.svg"),
+  phoneStatus: asset("/assets/decor/phone-status-levels-desktop.svg"),
+  aboutShieldCutout: asset("/assets/photos/about-shield.png"),
 } as const;
 
 export type FaqItem = { q: string; a: string };
