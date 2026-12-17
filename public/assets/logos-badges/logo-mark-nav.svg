@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="45" height="18" viewBox="0 0 45 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Logo/Mark (ytl.svg)" clip-path="url(#clip0_0_180)">
+<path id="Vector" d="M4.32 0H31.68C32.8257 0 33.9245 0.455142 34.7347 1.2653C35.5449 2.07546 36 3.17426 36 4.32V18H4.32C3.17426 18 2.07546 17.5449 1.2653 16.7347C0.455142 15.9245 0 14.8257 0 13.68L0 4.32C0 3.17426 0.455142 2.07546 1.2653 1.2653C2.07546 0.455142 3.17426 0 4.32 0Z" fill="#4166F5" fill-opacity="0.85"/>
+<path id="Vector_2" d="M-8.9407e-07 9H40.68C41.8257 9 42.9245 9.45514 43.7347 10.2653C44.5449 11.0755 45 12.1743 45 13.32V18H4.32C3.17426 18 2.07546 17.5449 1.2653 16.7347C0.455141 15.9245 -8.9407e-07 14.8257 -8.9407e-07 13.68L-8.9407e-07 9Z" fill="#4166F5" fill-opacity="0.85"/>
+</g>
+<defs>
+<clipPath id="clip0_0_180">
+<rect width="45" height="18" fill="white"/>
+</clipPath>
+</defs>
+</svg>
