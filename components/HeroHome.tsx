@@ -2,7 +2,42 @@ import Image from "next/image";
 import { photos, routes } from "@/lib/site";
 import { Button } from "./Button";
 
-const tiles = [...photos.hero, photos.hero[0]];
+const heroPhotos = photos.hero;
+
+/**
+ * Repeats inside each half keep the row wider than a 5K viewport
+ * (4 sets × (360px card + 12px gap) = 5952px). Two identical halves
+ * make a translateX(-50%) loop land on the exact same frame.
+ */
+const SETS_PER_HALF = 4;
+const railPhotos = Array.from({ length: SETS_PER_HALF }, () => heroPhotos).flat();
+
+function HeroRailHalf({ labelled }: { labelled: boolean }) {
+  return (
+    <div className="hero-rail-group" aria-hidden={labelled ? undefined : true}>
+      {railPhotos.map((photo, index) => {
+        const primary = labelled && index < heroPhotos.length;
+        return (
+          <div
+            key={`${photo.src}-${index}`}
+            className={`relative h-[300px] w-[240px] shrink-0 overflow-hidden rounded-[20px] md:h-[430px] md:w-[360px] md:rounded-3xl${
+              labelled && !primary ? " hero-rail-extra" : ""
+            }`}
+          >
+            <Image
+              src={photo.src}
+              alt={primary ? photo.alt : ""}
+              fill
+              priority={primary}
+              className="object-cover"
+              sizes="(max-width: 768px) 240px, 360px"
+            />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 export function HeroHome() {
   return (
@@ -24,13 +59,12 @@ export function HeroHome() {
           </Button>
         </div>
       </div>
-      <div className="relative mt-10 md:mt-16">
-        <div className="no-scrollbar flex snap-x gap-3 overflow-x-auto px-4 pb-2 md:justify-center md:overflow-hidden md:px-0">
-          {tiles.map((tile, index) => (
-            <div key={`${tile.src}-${index}`} className="relative h-[300px] w-[240px] shrink-0 snap-start overflow-hidden rounded-[20px] md:h-[430px] md:w-[360px] md:rounded-3xl">
-              <Image src={tile.src} alt={index === 4 ? "" : tile.alt} fill className="object-cover" sizes="(max-width: 768px) 240px, 360px" />
-            </div>
-          ))}
+      <div className="hero-rail mt-10 md:mt-16">
+        <div className="hero-rail-viewport pb-2" tabIndex={0} role="group" aria-label="School run photos">
+          <div className="hero-rail-track">
+            <HeroRailHalf labelled />
+            <HeroRailHalf labelled={false} />
+          </div>
         </div>
         <div className="pointer-events-none absolute left-[18%] top-[18%] hidden items-center gap-2.5 rounded-2xl bg-white px-3 py-2.5 shadow-chip md:flex">
           <span className="grid h-7 w-7 place-items-center rounded-full bg-mist text-xs font-semibold text-blue">●</span>
