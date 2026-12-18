@@ -859,3 +859,18 @@ textarea.field {
     transition: none !important;
   }
 }
+
+/* Timeline rail scroll-fill: with JS and motion allowed, the unreached dots and the
+   track are light grey before hydration too, so there is no colour flash on load.
+   Without JS or with reduced motion the original static look stays. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .tl-rail .tl-dot,
+  .js .tl-rail .tl-line {
+    background-color: #e4e4e7;
+  }
+}
+.tl-rail > .tl-rail-fill {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
