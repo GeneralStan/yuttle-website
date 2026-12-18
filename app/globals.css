@@ -249,7 +249,7 @@ html.has-more .scroll-edge--bottom {
 .hero-rail-track {
   display: flex;
   width: max-content;
-  animation: hero-rail-scroll 80s linear infinite;
+  animation: hero-rail-scroll 133.33s linear infinite;
   will-change: transform;
 }
 
