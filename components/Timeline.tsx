@@ -148,8 +148,16 @@ function useTimelineRail(
         return { y: r.top + r.height / 2 - olRect.top, x: r.left + r.width / 2 - olRect.left, h: r.height };
       });
       labels = ps.map((p) => {
-        const r = (p.label ?? p.dot).getBoundingClientRect();
-        return r.top + r.height / 2 + window.scrollY;
+        const el = p.label ?? p.dot;
+        const r = el.getBoundingClientRect();
+        // Ignore any temporary scroll-in translate on the step (or its ancestors), so the
+        // cached label positions match the settled layout and the approved rail timing.
+        let dy = 0;
+        for (let n: HTMLElement | null = el; n && n !== document.body; n = n.parentElement) {
+          const t = getComputedStyle(n).transform;
+          if (t && t !== "none") dy += new DOMMatrixReadOnly(t).m42;
+        }
+        return r.top - dy + r.height / 2 + window.scrollY;
       });
       ps.forEach((p, i) => {
         p.dot.style.transition = "background-color 220ms ease";
