@@ -824,3 +824,38 @@ textarea.field {
     transform: scaleX(1) !important;
   }
 }
+
+/* Scroll-in reveal (approved preview): items start hidden, blurred and slightly lower,
+   then sharpen, fade in and rise into place as they scroll into view. */
+.sr-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  filter: blur(10px);
+  will-change: opacity, transform, filter;
+}
+.sr-item.sr-fade {
+  transform: none;
+}
+.sr-item.sr-in {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+  transition:
+    opacity 750ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 750ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 750ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--sr-delay, 0ms);
+}
+.sr-item.sr-done {
+  will-change: auto;
+  filter: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sr-item {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
