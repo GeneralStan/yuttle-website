@@ -31,7 +31,7 @@ export function IconCaret(props: P) {
   return <CaretDown weight="bold" aria-hidden {...props} />;
 }
 export function IconCheck(props: P) {
-  return <CheckCircle weight="fill" aria-hidden {...props} />;
+  return <CheckCircle weight="regular" aria-hidden {...props} />;
 }
 export function IconPlus(props: P) {
   return <Plus weight="bold" aria-hidden {...props} />;

@@ -9,7 +9,7 @@ type Step = {
   title: string;
   body: string;
   mobileBody?: string;
-  visual: "dropoff" | "morning" | "phone" | "delay" | "report";
+  visual: "dropoff" | "headsup" | "droppedoff" | "morning" | "boarding" | "phone" | "delay" | "report";
 };
 
 const dropoff: Step[] = [
@@ -23,14 +23,14 @@ const dropoff: Step[] = [
     time: "15:52",
     title: "A heads-up before the bus arrives",
     body: "Parents get an alert when the bus is close to their stop, so no one waits at the roadside",
-    visual: "dropoff",
+    visual: "headsup",
   },
   {
     time: "16:04",
     title: "Dropped off and confirmed",
     body: "Each child is marked as dropped off at their stop, caretakers & parents are notified.",
     mobileBody: "Each child is marked as dropped off at their stop, and their parents are told",
-    visual: "dropoff",
+    visual: "droppedoff",
   },
   {
     time: "16:40",
@@ -51,7 +51,7 @@ const pickup: Step[] = [
     time: "06:42",
     title: "One-tap boarding",
     body: "Attendants confirm each child as they board, and every boarding is timestamped",
-    visual: "morning",
+    visual: "boarding",
   },
   {
     time: "06:51",
@@ -89,7 +89,16 @@ function Visual({ kind }: { kind: Step["visual"] }) {
       </div>
     );
   }
-  const src = kind === "morning" ? art.timelineMorning : art.timelineDropoff;
+  const src =
+    kind === "boarding"
+      ? art.timelineBoarding
+      : kind === "morning"
+      ? art.timelineMorning
+      : kind === "headsup"
+        ? art.timelineHeadsUp
+        : kind === "droppedoff"
+          ? art.timelineDroppedOff
+          : art.timelineDropoff;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={src} alt="" className="mt-3 w-full rounded-[28px]" />

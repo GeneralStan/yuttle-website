@@ -74,14 +74,16 @@ export function StepGrid({
 export function ProblemGrid({
   title,
   cards,
+  titleClassName = "max-w-[18ch]",
 }: {
   title: string;
   cards: { title: string; body: string; icon: ReactNode }[];
+  titleClassName?: string;
 }) {
   return (
     <section className="bg-white">
       <div className="page py-16 md:py-[120px]">
-        <h2 className="display max-w-[18ch] text-[34px] leading-9 text-ink md:text-[56px] md:leading-[62px]">{title}</h2>
+        <h2 className={`display ${titleClassName} text-[34px] leading-9 text-ink md:text-[56px] md:leading-[62px]`}>{title}</h2>
         <ul className="mt-10 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-6">
           {cards.map((card) => (
             <li key={card.title} className="rounded-3xl border border-line bg-white p-6 md:p-8">

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Button } from "@/components/Button";
 import { CheckList, ProblemGrid, StepGrid } from "@/components/Blocks";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { IconCone, IconEye, IconNotebook, IconPhone } from "@/components/Icons";
+import { SafetyPortraits } from "@/components/SafetyPortraits";
 import { QuoteBand } from "@/components/Testimonial";
 import { faqs } from "@/lib/faq";
 import { photos, routes, steps, testimonials } from "@/lib/site";
@@ -58,7 +58,7 @@ export default function SchoolsPage() {
         ]}
       />
       <section className="bg-white">
-        <div className="page grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-[100px]">
+        <div className="page grid items-center gap-6 py-16 lg:grid-cols-2 lg:gap-10 lg:py-[120px]">
           <div>
             <h2 className="display text-[34px] leading-9 text-ink md:text-[56px] md:leading-[62px]">
               Built for student safety, not fleet management
@@ -84,14 +84,7 @@ export default function SchoolsPage() {
               </Button>
             </div>
           </div>
-          <div className="relative mx-auto h-[420px] w-full max-w-[480px]">
-            <div className="absolute right-0 top-0 h-[250px] w-[230px] overflow-hidden rounded-[28px] bg-mist">
-              <Image src={photos.portraits.boyGreen} alt="Student in a green sweater" fill className="object-cover" sizes="230px" />
-            </div>
-            <div className="absolute bottom-0 left-4 h-[250px] w-[230px] overflow-hidden rounded-[28px] ring-8 ring-white">
-              <Image src={photos.portraits.girl1} alt="Student with beaded braids" fill className="object-cover" sizes="230px" />
-            </div>
-          </div>
+          <SafetyPortraits girlSrc={photos.portraits.girl1} boySrc={photos.portraits.boyGreen} />
         </div>
       </section>
       <StepGrid title="Start small and prove it fast" steps={steps} />

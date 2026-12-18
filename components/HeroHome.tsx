@@ -17,12 +17,14 @@ function HeroRailHalf({ labelled }: { labelled: boolean }) {
     <div className="hero-rail-group" aria-hidden={labelled ? undefined : true}>
       {railPhotos.map((photo, index) => {
         const primary = labelled && index < heroPhotos.length;
+        const slot = index % heroPhotos.length;
         return (
           <div
             key={`${photo.src}-${index}`}
-            className={`relative h-[300px] w-[240px] shrink-0 overflow-hidden rounded-[20px] md:h-[430px] md:w-[360px] md:rounded-3xl${
-              labelled && !primary ? " hero-rail-extra" : ""
-            }`}
+            className={`relative shrink-0${labelled && !primary ? " hero-rail-extra" : ""}`}
+          >
+          <div
+            className="relative h-[300px] w-[240px] overflow-hidden rounded-[20px] md:h-[430px] md:w-[360px] md:rounded-3xl"
           >
             <Image
               src={photo.src}
@@ -32,6 +34,25 @@ function HeroRailHalf({ labelled }: { labelled: boolean }) {
               className="object-cover"
               sizes="(max-width: 768px) 240px, 360px"
             />
+          </div>
+          {slot === 1 && (
+            <div className="pointer-events-none absolute left-[-113px] top-[79px] z-10 hidden items-center gap-2.5 rounded-2xl bg-white px-3 py-2.5 shadow-chip md:flex">
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-mist text-xs font-semibold text-blue">●</span>
+              <span>
+                <span className="block whitespace-nowrap text-sm font-semibold leading-[18px] text-ink">Bus arriving</span>
+                <span className="block whitespace-nowrap text-xs leading-4 text-body">Stop 4 · 4 min away</span>
+              </span>
+            </div>
+          )}
+          {slot === 2 && (
+            <div className="pointer-events-none absolute left-[91px] top-[123px] z-10 hidden items-center gap-2.5 rounded-2xl bg-white px-3 py-2.5 shadow-chip md:flex">
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-[#eaf7f1] text-xs font-semibold text-verified">●</span>
+              <span>
+                <span className="block whitespace-nowrap text-sm font-semibold leading-[18px] text-ink">Student boarded</span>
+                <span className="block whitespace-nowrap text-xs leading-4 text-body">Verified by attendant · 06:42</span>
+              </span>
+            </div>
+          )}
           </div>
         );
       })}
@@ -65,20 +86,6 @@ export function HeroHome() {
             <HeroRailHalf labelled />
             <HeroRailHalf labelled={false} />
           </div>
-        </div>
-        <div className="pointer-events-none absolute left-[18%] top-[18%] hidden items-center gap-2.5 rounded-2xl bg-white px-3 py-2.5 shadow-chip md:flex">
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-mist text-xs font-semibold text-blue">●</span>
-          <span>
-            <span className="block text-sm font-semibold leading-[18px] text-ink">Bus arriving</span>
-            <span className="block text-xs leading-4 text-body">Stop 4 · 4 min away</span>
-          </span>
-        </div>
-        <div className="pointer-events-none absolute left-[58%] top-[28%] hidden items-center gap-2.5 rounded-2xl bg-white px-3 py-2.5 shadow-chip md:flex">
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-[#eaf7f1] text-xs font-semibold text-verified">●</span>
-          <span>
-            <span className="block text-sm font-semibold leading-[18px] text-ink">Student boarded</span>
-            <span className="block text-xs leading-4 text-body">Verified by attendant · 06:42</span>
-          </span>
         </div>
         <div className="hero-fade" aria-hidden="true">
           <span />

@@ -10,7 +10,7 @@ export default function AboutPage() {
     <>
       <section className="bg-cream">
         <div className="page py-16 text-center md:py-24">
-          <h1 className="display whitespace-pre-line text-[40px] leading-[44px] text-ink md:text-[80px] md:leading-[84px]">
+          <h1 className="display whitespace-pre-line text-[36px] leading-10 text-ink md:text-[80px] md:leading-[84px]">
             {"Built for how school\ntransport really works"}
           </h1>
           <p className="mx-auto mt-6 max-w-[720px] text-base leading-[25px] text-ink/80 md:text-xl md:leading-[30px]">

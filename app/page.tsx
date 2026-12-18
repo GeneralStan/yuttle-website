@@ -3,6 +3,7 @@ import { Bento } from "@/components/Bento";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { HeroHome } from "@/components/HeroHome";
+import { MetricsNavy } from "@/components/MetricsNavy";
 import { LivePhone } from "@/components/Mocks";
 import { TestimonialCard } from "@/components/Testimonial";
 import { Timeline } from "@/components/Timeline";
@@ -52,23 +53,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className="hidden bg-white md:block">
-        <div className="page py-[60px]">
-          <div className="rounded-[40px] bg-mist px-8 py-16 text-center md:px-16 md:py-[100px]">
-            <p className="display text-[28px] leading-tight text-ink md:text-[40px]">
-              Over <span className="text-[40px] text-navy md:text-[64px]">30 schools</span> and{" "}
-              <span className="text-[40px] text-navy md:text-[64px]">5,000 families</span>
-            </p>
-            <p className="display mt-4 text-[28px] leading-tight text-ink md:text-[40px]">
-              across <span className="text-[40px] text-navy md:text-[64px]">4 countries</span> and{" "}
-              <span className="text-[40px] text-navy md:text-[64px]">10 cities</span>
-            </p>
-            <p className="display mt-4 text-[28px] leading-tight text-ink md:text-[40px]">
-              trust <span className="text-[40px] text-navy md:text-[64px]">Yuttle</span> daily
-            </p>
-          </div>
-        </div>
-      </section>
+      <MetricsNavy />
       <section className="bg-white">
         <div className="page py-16 md:py-[120px]">
           <h2 className="display max-w-[14ch] text-[34px] leading-9 text-ink md:text-[56px] md:leading-[62px]">

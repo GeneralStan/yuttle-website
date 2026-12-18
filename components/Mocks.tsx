@@ -1,10 +1,30 @@
 import Image from "next/image";
 import { art, photos, students } from "@/lib/site";
 
-export function DelayNotice({ window = "07:20 – 07:40" }: { window?: string }) {
+export function DelayNotice({ window = "07:20 – 07:40", crop = false }: { window?: string; crop?: boolean }) {
+  if (crop) {
+    // Match Figma: the 420px notice sits low and runs past the left, right and
+    // bottom edges of the white image area, so it is clipped there.
+    return (
+      <div className="relative h-full w-full overflow-hidden bg-white">
+        <div className="absolute left-[69px] top-[48px] w-[420px] rounded-[20px] bg-white px-5 py-[18px] shadow-card md:top-[45px]">
+          <DelayNoticeBody window={window} />
+        </div>
+      </div>
+    );
+  }
   return (
-    <div className="flex h-full items-center justify-center bg-white p-4">
+    <div className="flex h-full items-center justify-center bg-[#fcf9f6] p-4">
       <div className="w-full max-w-[420px] rounded-[20px] bg-white px-5 py-[18px] shadow-card">
+        <DelayNoticeBody window={window} />
+      </div>
+    </div>
+  );
+}
+
+function DelayNoticeBody({ window }: { window: string }) {
+  return (
+    <>
         <p className="flex items-center gap-2 text-[15px] font-semibold leading-5 text-ink">
           <span className="h-2.5 w-2.5 rounded-full bg-ultramarine" aria-hidden />
           Route 7 is running 12 min late
@@ -19,8 +39,7 @@ export function DelayNotice({ window = "07:20 – 07:40" }: { window?: string })
           <span className="text-body">New arrival window</span>
           <span className="font-semibold text-ink">{window}</span>
         </p>
-      </div>
-    </div>
+    </>
   );
 }
 

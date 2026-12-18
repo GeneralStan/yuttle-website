@@ -31,7 +31,7 @@ export default function ParentsPage() {
       </section>
       <section className="bg-white">
         <div className="page py-16 md:py-[120px]">
-          <h2 className="display max-w-[16ch] whitespace-pre-line text-[34px] leading-9 text-ink md:text-[56px] md:leading-[62px]">
+          <h2 className="display whitespace-pre-line text-[34px] leading-9 text-ink md:text-[56px] md:leading-[62px]">
             {"The moments that matter,\nclearly confirmed"}
           </h2>
           <div className="mt-8 md:mt-12">
@@ -59,7 +59,7 @@ export default function ParentsPage() {
                 {
                   title: "Arrival alerts",
                   body: "A simple confirmation when the ride reaches school or home",
-                  media: <DelayNotice />,
+                  media: <DelayNotice crop />,
                 },
                 {
                   title: "Trusted guardians",

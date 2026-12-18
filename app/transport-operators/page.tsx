@@ -33,6 +33,7 @@ export default function OperatorsPage() {
       </section>
       <ProblemGrid
         title="Proving you’re accountable is hard on paper"
+        titleClassName="md:max-w-[20ch]"
         cards={[
           {
             title: "Schools and parents want proof",
