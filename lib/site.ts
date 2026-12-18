@@ -155,6 +155,12 @@ export const testimonials = {
   },
 } as const;
 
+export const homeTestimonials = [
+  { quote: "Before Yuttle, parents kept calling us whenever the buses got stuck in traffic." },
+  { quote: "Managing routes, drivers as well as pickup and dropoff routes was never this easy" },
+  { quote: "It’s easier to plan my day when I can track when my kids leave and get home." },
+];
+
 export const steps = [
   {
     n: "01",

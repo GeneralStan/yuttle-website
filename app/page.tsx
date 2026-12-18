@@ -8,7 +8,7 @@ import { LivePhone } from "@/components/Mocks";
 import { TestimonialCard } from "@/components/Testimonial";
 import { Timeline } from "@/components/Timeline";
 import { faqs } from "@/lib/faq";
-import { art, testimonials } from "@/lib/site";
+import { art, homeTestimonials } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Yuttle — Follow school runs with peace of mind",
@@ -39,8 +39,6 @@ const homeCards = [
 ];
 
 export default function HomePage() {
-  const cards = [testimonials.coordinator, testimonials.owner, testimonials.parent];
-  const more = [testimonials.dispatcher, testimonials.bursar, testimonials.head];
   return (
     <>
       <HeroHome />
@@ -60,13 +58,8 @@ export default function HomePage() {
             What people say about Yuttle
           </h2>
           <div className="mt-8 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-6">
-            {cards.map((card) => (
-              <TestimonialCard key={card.role} {...card} />
-            ))}
-            {more.map((card) => (
-              <div key={card.role} className="md:hidden">
-                <TestimonialCard {...card} />
-              </div>
+            {homeTestimonials.map((card) => (
+              <TestimonialCard key={card.quote} {...card} />
             ))}
           </div>
         </div>
