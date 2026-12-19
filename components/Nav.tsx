@@ -4,21 +4,35 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { audiences, companyLinks, productLinks, routes } from "@/lib/site";
 import { Button } from "./Button";
-import { IconCaret, IconClose, IconMenu, IconPlus } from "./Icons";
+import { IconCaret, IconClose, IconMenu } from "./Icons";
+import { CaretRight } from "@phosphor-icons/react";
 import { Logo } from "./Logo";
 
 type Group = "who" | "product" | "company";
 
-const groups: { id: Group; label: string; items: readonly { label: string; href: string }[] }[] = [
+type NavGroup = { id: Group; label: string; items: readonly { label: string; href: string }[] };
+
+const groups: NavGroup[] = [
   { id: "who", label: "Who it's for", items: audiences },
   { id: "product", label: "Product", items: productLinks },
   { id: "company", label: "Company", items: companyLinks },
 ];
 
+// The approved mobile menu design lists Security under Company; the desktop dropdown stays as is.
+const mobileCompanyLinks = [
+  { label: "About", href: routes.about },
+  { label: "Security", href: routes.security },
+  { label: "Contact", href: routes.contact },
+] as const;
+
+const mobileGroups: NavGroup[] = groups.map((group) =>
+  group.id === "company" ? { ...group, items: mobileCompanyLinks } : group,
+);
+
 export function Nav() {
   const [open, setOpen] = useState<Group | null>(null);
   const [mobile, setMobile] = useState(false);
-  const [mobileGroup, setMobileGroup] = useState<Group | null>(null);
+  const [mobileGroup, setMobileGroup] = useState<Group | null>("who");
   const navRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -54,9 +68,17 @@ export function Nav() {
     const root = menuRef.current;
     if (!root) return;
     const focusable = root.querySelectorAll<HTMLElement>("a, button");
-    focusable[0]?.focus();
+    // Focus the dialog itself so opening the menu does not draw a focus ring on the logo.
+    root.focus({ preventScroll: true });
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Tab" || focusable.length === 0) return;
+      if (document.activeElement === root) {
+        if (event.shiftKey) {
+          event.preventDefault();
+          focusable[focusable.length - 1].focus();
+        }
+        return;
+      }
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) {
@@ -167,7 +189,10 @@ export function Nav() {
             className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue lg:hidden"
             aria-expanded={mobile}
             aria-controls="mobile-menu"
-            onClick={() => setMobile(true)}
+            onClick={() => {
+              setMobileGroup("who");
+              setMobile(true);
+            }}
           >
             <span className="sr-only">Open menu</span>
             <IconMenu size={24} />
@@ -176,69 +201,90 @@ export function Nav() {
       </div>
 
       {mobile ? (
-        <div className="fixed inset-0 z-[70] lg:hidden" role="presentation">
-          <button type="button" className="absolute inset-0 bg-[#101218]/30" aria-label="Close menu" onClick={() => setMobile(false)} />
+        <div
+          ref={menuRef}
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          tabIndex={-1}
+          className="fixed inset-0 z-[70] flex flex-col outline-none lg:hidden"
+        >
           <div
-            ref={menuRef}
-            id="mobile-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menu"
-            className="absolute inset-x-0 top-0 max-h-[100dvh] overflow-y-auto bg-cream shadow-menu"
+            className="absolute inset-0 bg-[#0a0a0a]/35"
+            aria-hidden="true"
+            onClick={() => {
+              setMobile(false);
+              menuButtonRef.current?.focus();
+            }}
+          />
+          <div
+            className="relative flex h-14 shrink-0 items-center justify-between bg-cream"
+            style={{ paddingInline: "var(--nav-pad)" }}
           >
-            <div className="flex h-14 items-center justify-between px-4">
-              <Logo size="sm" />
+            <Logo size="sm" />
+            <div className="flex items-center gap-5">
+              <Link
+                href={routes.login}
+                className="rounded-md font-medium text-[14px] leading-5 text-[#111] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
+                onClick={() => setMobile(false)}
+              >
+                Log in
+              </Link>
               <button
                 type="button"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full"
+                className="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-full text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue"
                 onClick={() => {
                   setMobile(false);
                   menuButtonRef.current?.focus();
                 }}
               >
                 <span className="sr-only">Close menu</span>
-                <IconClose size={22} />
+                <IconClose size={24} weight="regular" />
               </button>
             </div>
-            <div className="px-4 pb-8">
-              <div className="overflow-hidden rounded-3xl bg-white">
-                {groups.map((group) => {
-                  const expanded = mobileGroup === group.id;
-                  return (
-                    <div key={group.id} className="border-b border-[#eef1f5]">
-                      <button
-                        type="button"
-                        className="flex w-full items-center justify-between px-5 py-4 text-left font-medium text-ink"
-                        aria-expanded={expanded}
-                        onClick={() => setMobileGroup(expanded ? null : group.id)}
-                      >
-                        {group.label}
-                        <IconPlus size={16} className={`text-body transition-transform ${expanded ? "rotate-45" : ""}`} />
-                      </button>
-                      {expanded ? (
-                        <ul className="space-y-1 px-3 pb-4">
-                          {group.items.map((item) => (
-                            <li key={item.href}>
-                              <Link
-                                href={item.href}
-                                className="block rounded-xl px-3 py-3 text-[15px] text-ink hover:bg-well"
-                                onClick={() => setMobile(false)}
-                              >
-                                {item.label}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : null}
-                    </div>
-                  );
-                })}
-              </div>
-              <div className="mt-4 flex flex-col gap-3">
-                <Button href={routes.demo} size="lg" icon className="w-full" onClick={() => setMobile(false)}>
+          </div>
+          <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            <div className="relative h-[512px] rounded-b-[24px] bg-white px-5 pb-6 pt-2 shadow-[0_5px_20px_rgba(0,0,0,0.09)]">
+              {mobileGroups.map((group) => {
+                const expanded = mobileGroup === group.id;
+                const panelId = `${baseId}-mobile-panel-${group.id}`;
+                return (
+                  <div key={group.id} className={expanded ? "border-b border-[#e2e2e0]" : ""}>
+                    <button
+                      type="button"
+                      className="flex w-full items-center justify-between py-3.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue"
+                      aria-expanded={expanded}
+                      aria-controls={panelId}
+                      onClick={() => setMobileGroup(expanded ? null : group.id)}
+                    >
+                      <span className="display text-[22px] leading-[25px] text-[#111]">{group.label}</span>
+                      <IconCaret size={24} weight="regular" className={`shrink-0 text-[#111] ${expanded ? "rotate-180" : ""}`} />
+                    </button>
+                    {expanded ? (
+                      <ul id={panelId} className="pb-2.5">
+                        {group.items.map((item) => (
+                          <li key={item.label}>
+                            <Link
+                              href={item.href}
+                              className="flex h-[46px] items-center justify-between text-[16px] leading-[23px] text-[#5c5c5c] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue"
+                              onClick={() => setMobile(false)}
+                            >
+                              {item.label}
+                              <CaretRight size={24} aria-hidden className="shrink-0 text-[#8a8a8a]" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                );
+              })}
+              <div className="absolute inset-x-5 top-[362px] flex flex-col gap-2.5 pt-10">
+                <Button href={routes.demo} size="sm" className="w-full" onClick={() => setMobile(false)}>
                   Start a free trial
                 </Button>
-                <Button href={routes.demo} variant="secondary" size="lg" className="w-full" onClick={() => setMobile(false)}>
+                <Button href={routes.demo} variant="secondary" size="sm" className="w-full" onClick={() => setMobile(false)}>
                   Book a demo
                 </Button>
               </div>
